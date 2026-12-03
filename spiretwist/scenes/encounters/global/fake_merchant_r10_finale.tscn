@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c1lje4erm7wui"]
+
+[node name="Encounter" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="merchant" type="Marker2D" parent="."]
+position = Vector2(1200, 700)
+
+[node name="backup1" type="Marker2D" parent="."]
+position = Vector2(1542, 699)
+
+[node name="backup2" type="Marker2D" parent="."]
+position = Vector2(845, 696)

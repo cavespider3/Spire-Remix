@@ -1,0 +1,10 @@
+[gd_resource type="AudioStreamPlaylist" load_steps=3 format=3 uid="uid://tjcu8nb2y7jf"]
+
+[ext_resource type="AudioStream" uid="uid://ciwitkqufdnfd" path="res://spiretwist/banks/1415600_WELL-MET.wav" id="1_1rbl2"]
+[ext_resource type="AudioStream" uid="uid://da8074m0rrbbx" path="res://spiretwist/banks/1415600_WELL-MET-2.wav" id="2_kh3mu"]
+
+[resource]
+fade_time = 0.0
+stream_count = 2
+stream_0 = ExtResource("1_1rbl2")
+stream_1 = ExtResource("2_kh3mu")
