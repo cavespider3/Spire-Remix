@@ -15,7 +15,7 @@
   "SPIRETWIST-REMIX_ARSENAL_POWER.smartDescription": "Whenever this creature creates a card, it gains [blue]{Amount}[/blue] [gold]Strength[/gold].",
   "SPIRETWIST-REMIX_ARSENAL_POWER.title": "Arsenal",
   "SPIRETWIST-WET_POWER.description": "Every 3 cards drawn, the next card is discarded instead.",
-  "SPIRETWIST-WET_POWER.smartDescription": "Every [blue]{Amount}[/blue] cards drawn, the next card is discarded instead and cost an additional {Amount:energyIcons()} for the rest of combat.",
+  "SPIRETWIST-WET_POWER.smartDescription": "Every [blue]{Amount}[/blue] cards drawn, the next card is discarded instead and cost an additional {energyPrefix:energyIcons(1)} for the rest of combat.",
   "SPIRETWIST-WET_POWER.title": "Waterlogged",
   "SPIRETWIST-REMIX_TANGLED_POWER.description": "Attacks cost [blue]1[/blue] additional [gold]Energy[/gold] this turn.",
   "SPIRETWIST-REMIX_TANGLED_POWER.smartDescription": "Attacks cost an additional {Amount:energyIcons()} {Amount:plural:this turn|for {} turns}.",
