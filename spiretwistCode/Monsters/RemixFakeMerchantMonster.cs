@@ -220,9 +220,9 @@ namespace spiretwist.spiretwistCode.Monsters
             phase1loop1.AddState(moveState4, () => StoleRelic);
             phase1loop1.AddState(moveState2, () => !StoleRelic);
 
-            ConditionalBranchState callingcard = new("phase1_spawn");
-            callingcard.AddState(moveState3, () => CanSummon);
-            callingcard.AddState(moveState4, () => !CanSummon);
+
+            BackupNowState.AddState(moveState3, () => CanSummon);
+            BackupNowState.AddState(moveState4, () => !CanSummon);
 
 
 
@@ -251,9 +251,9 @@ namespace spiretwist.spiretwistCode.Monsters
             moveState5a.FollowUpState = moveState4a;
             moveState4a.FollowUpState = randomBranchState;
             BackupNowState.AddState(randomBranchState, () => !CanSummon);
-            BackupNowState.AddState(moveState3a, () => CanSummon);
+            BackupNowState.AddState(moveState4, () => CanSummon);
             moveState3a.FollowUpState = randomBranchState;
-            SuperAngryState.FollowUpState = BackupNowState;
+            SuperAngryState.FollowUpState = randomBranchState;
 
             list.Add(moveState);
             list.Add(moveState2);
@@ -391,7 +391,7 @@ namespace spiretwist.spiretwistCode.Monsters
                 var wheelofDoom = ((StonksPower)Creature.Powers.First(x => x is StonksPower)).wheelofDoom;
                 for (int i = 0; i < count; i++)
                 {
-                    RelicModel relic = MegaCrit.Sts2.Core.Random.Rng.Chaotic.NextItem(MissedRelics);
+                    RelicModel relic = base.RunRng.MonsterAi.NextItem(MissedRelics);
                     await Cmd.Wait(0.05f);
                     StolenRelicWheelVfx.RelicWheelSpoke relic2 = new(relic, wheelofDoom);
                     wheelofDoom.relics.Add(relic2);
