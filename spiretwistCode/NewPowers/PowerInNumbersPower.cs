@@ -32,34 +32,30 @@ namespace spiretwist.spiretwistCode.NewPowers
 
         protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(StaticHoverTip.Block), HoverTipFactory.FromPower<StrengthPower>()];
 
-        protected override IEnumerable<DynamicVar> CanonicalVars => [new("Confidence",0m), new("_Confidence", 0m)];
+        protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Confidence",0m), new DynamicVar("_Confidence", 0m)];
         public override string? CustomPackedIconPath => "res://spiretwist/images/atlases/power_atlas.sprites/spiretwist-power_in_numbers_power.tres";
         public override string? CustomBigIconPath => "res://spiretwist/images/powers/spiretwist-power_in_numbers_power.png";
 
-        public override int DisplayAmount => DynamicVars["Confidence"].IntValue * 25;
-        //public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier, CardModel? cardSource){
-        //    if (applier is null) return;
-        //    if (applier.IsMonster && power is StrengthPower && applier == Owner && applier.Monster is FuzzyWurmCrawler && amount > 0m)
-        //    {
-        //        await PowerCmd.Apply<BlockMelterPower>(choiceContext, Owner ,1, base.Owner, null);
-        //    }
-        //}
+        public override int DisplayAmount => DynamicVars["Confidence"].IntValue / 25;
 
-        public void UpdateCount(IReadOnlyList<Creature> participants)
+
+        public bool UpdateCount(IReadOnlyList<Creature> participants)
         {
-            DynamicVars["Confidence"].BaseValue = participants.Count(creature => creature.Side == Owner.Side && creature.IsAlive && creature != Owner);
-            if (DynamicVars["_Confidence"].IntValue != DynamicVars["Confidence"].IntValue)
-            {
-                Flash();
-                DynamicVars["_Confidence"].BaseValue = DynamicVars["Confidence"].IntValue;
-            }
+            bool changed = participants.Count(creature => creature.Side == Owner.Side && creature.IsAlive && creature != Owner) != DisplayAmount;
+            DynamicVars["Confidence"].BaseValue = participants.Count(creature => creature.Side == Owner.Side && creature.IsAlive && creature != Owner) * 25m;
+            InvokeDisplayAmountChanged();
+            return changed;
         }
-        public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
+        public override async Task AfterApplied(Creature? applier, CardModel? cardSource) => UpdateCount(Owner.CombatState.GetCreaturesOnSide(Owner.Side));
+
+        public override async Task AfterCreatureAddedToCombat(Creature creature)
         {
-            if(side == CombatSide.Player)
-            {
-                UpdateCount(participants);
-            }
+            if (UpdateCount(Owner.CombatState.GetCreaturesOnSide(Owner.Side))) Flash();
+        }
+
+        public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? source, bool wasRemovalPrevented, float deathAnimLength)
+        {
+            if (UpdateCount(Owner.CombatState.GetCreaturesOnSide(Owner.Side))) Flash();
         }
 
         public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
@@ -74,7 +70,7 @@ namespace spiretwist.spiretwistCode.NewPowers
                 return 0m;
             }
 
-            return base.Amount;
+            return DynamicVars["Confidence"].IntValue / 25;
         }
 
         public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
@@ -89,7 +85,7 @@ namespace spiretwist.spiretwistCode.NewPowers
                 return 1m;
             }
 
-            decimal num = 1m + DynamicVars["Confidence"].BaseValue * 25m / 100m;
+            decimal num = 1m + (DynamicVars["Confidence"].IntValue / 100m);
             if (dealer != null)
             {
                 PaperPhrog paperPhrog = dealer.Player?.GetRelic<PaperPhrog>();

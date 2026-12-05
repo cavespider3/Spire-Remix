@@ -585,6 +585,6 @@ namespace spiretwist.spiretwistCode.Monsters
             LocTable table = LocManager.Instance.GetTable("monsters");
             return table.GetLocStringsWithPrefix(base.Id.Entry + ".moves." + moveId + ".speakLine");
         }
-
+        public override bool ShouldShowInCompendium => true;
     }
 }

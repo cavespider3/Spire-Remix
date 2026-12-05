@@ -1,4 +1,5 @@
 using BaseLib.Patches.Content;
+using BaseLib.Patches.Saves;
 using BaseLib.Utils;
 using Godot;
 using HarmonyLib;
@@ -29,6 +30,9 @@ using MegaCrit.Sts2.Core.Nodes.Vfx;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
+using MegaCrit.Sts2.Core.Saves.Managers;
+using MegaCrit.Sts2.Core.Saves.Runs;
+using Microsoft.VisualBasic.FileIO;
 using spiretwist.spiretwistCode.Encounters;
 using System.Reflection;
 
@@ -38,12 +42,20 @@ namespace spiretwist.spiretwistCode
     [ModInitializer(nameof(Initialize))]
     public partial class MainFile : Node
     {
+        /// <summary>
+        /// Stores the remix level (currently only a toggle in the current version)
+        /// </summary>
+        public static readonly SavedSpireField<RunState, int> RemixLevel = new(() => 1, "spiretwist-remixLevel");
+        
+
         public const string ModId = "spiretwist"; //At the moment, this is used only for the Logger and harmony names.
 
         public static Button activator;
         public static MegaCrit.Sts2.Core.Logging.Logger Logger { get; } = new(ModId, MegaCrit.Sts2.Core.Logging.LogType.Generic);
 
         public static bool ModeActive = true;
+
+        public static bool RemixActiveInRun => RunManager.Instance.IsInProgress && RunManager.Instance.State is not null && RemixLevel.Get(RunManager.Instance.State) > 0;
 
         [CustomEnum, KeywordProperties(AutoKeywordPosition.Before)]
         public static CardKeyword Constant;
@@ -60,9 +72,8 @@ namespace spiretwist.spiretwistCode
             harmony.PatchAll(assembly);
             RunManager.Instance.RunStarted += Instance_RunStarted;
             RunManager.Instance.RoomEntered += Instance_RoomEntered;
-            RunManager.Instance.RoomExited += Instance_RoomExited;
+           
             RunManager.Instance.ActEntered += Instance_ActEntered;
-
         }
 
         private static void Instance_ActEntered()
@@ -76,21 +87,10 @@ namespace spiretwist.spiretwistCode
 
         }
 
-        private static void Instance_RoomExited()
-        {
-            if (ModeActive && !RunManager.Instance.State.IsCustomGame) //okay, MegaCrit :3
-            {
-                if (!RunManager.Instance.State.Modifiers.Any(x => x is RemixMode))
-                {
-                    RunManager.Instance.State.AddModifierDebug(ModelDb.Modifier<RemixMode>().ToMutable());
-                }
-
-            }
-        }
 
         private static void Instance_RoomEntered()
         {
-            if (ModeActive && !RunManager.Instance.State.IsCustomGame && RunManager.Instance.State.GameMode != GameMode.Dread)
+            if (RemixActiveInRun && !RunManager.Instance.State.IsCustomGame && RunManager.Instance.State.GameMode != GameMode.Dread)
             {
                 RemixTopBarConfig iconConfig = new RemixTopBarConfig(RunManager.Instance.State.Players.Count > 1);
                 NRun.Instance.GlobalUi.TopBar.ApplyAscensionIconConfig(iconConfig, "R" + RunManager.Instance.State.AscensionLevel.ToString());
@@ -101,6 +101,7 @@ namespace spiretwist.spiretwistCode
         private static void Instance_RunStarted(RunState obj)
         {
             MainFile.activator.QueueFreeSafely();
+            RemixLevel.Set(obj, ModeActive ? 1 : 0);
         }
 
         public static void SubmenuStack_StackModified()
@@ -164,6 +165,8 @@ namespace spiretwist.spiretwistCode
         }
 
     }
+
+
 
     [HarmonyPatch(typeof(NMainMenu))]
     [HarmonyPatch("_Ready")]

@@ -29,15 +29,14 @@ using static BaseLib.Utils.BetaMainCompatibility;
 
 namespace spiretwist.spiretwistCode
 {
-    public class RemixMode : CustomModifierModel
+    public class RemixMode() : CustomSingletonModel(HookType.Combat)
     {
-        public override ModifierAlignment Alignment => ModifierAlignment.Bad;
 
         public override bool ShouldReceiveCombatHooks => true;
 
         public override async Task AfterCreatureAddedToCombat(Creature creature)
         {
-            if (MainFile.ModeActive)
+            if (MainFile.RemixActiveInRun)
             {
                 if (creature.IsMonster && creature.Monster is EyeWithTeeth || creature.Monster is Parafright)
                     foreach (Creature enemy in creature.Monster.CombatState.Enemies.Where(x => x.Monster is EyeWithTeeth || x.Monster is Parafright))
@@ -48,6 +47,7 @@ namespace spiretwist.spiretwistCode
         }
         public override async Task BeforeCombatStart()
         {
+            if (!MainFile.RemixActiveInRun) return;
             CombatSide side = (NRun.Instance._state.CurrentRoom as CombatRoom).CombatState.CurrentSide;
             IReadOnlyList<Creature> participants = (NRun.Instance._state.CurrentRoom as CombatRoom).CombatState.Creatures;
             ICombatState combatState = (NRun.Instance._state.CurrentRoom as CombatRoom).CombatState;
@@ -316,17 +316,17 @@ namespace spiretwist.spiretwistCode
 
 
 
-                //Lol. Lmao, even.
-                //superboss moment
-                if (combatState.Enemies.Any(x => x.Monster is FakeMerchantMonster))
-                    foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is FakeMerchantMonster))
-                    {
-                        await PowerCmd.Apply<StonksPower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
-                        if (RunState.AscensionLevel == 10)
-                    {
-                        await PowerCmd.Apply<IntangiblePower>(new ThrowingPlayerChoiceContext(), enemy, 2m, enemy, null);
-                    }
-                    }
+                ////Lol. Lmao, even.
+                ////superboss moment
+                //if (combatState.Enemies.Any(x => x.Monster is FakeMerchantMonster))
+                //    foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is FakeMerchantMonster))
+                //    {
+                //        await PowerCmd.Apply<StonksPower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
+                //        if (RunState.AscensionLevel == 10)
+                //    {
+                //        await PowerCmd.Apply<IntangiblePower>(new ThrowingPlayerChoiceContext(), enemy, 2m, enemy, null);
+                //    }
+                //    }
 
         }
 
