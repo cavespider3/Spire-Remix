@@ -187,10 +187,15 @@ namespace spiretwist.spiretwistCode
                 if (combatState.Enemies.Any(x => x.Monster is WaterfallGiant))
                     foreach (Player enemy in combatState.Players)
                     {
-                        await PowerCmd.Apply<WetPower>(new ThrowingPlayerChoiceContext(), enemy.Creature, 3m, enemy.Creature, null);
+                        await PowerCmd.Apply<WetPower>(new ThrowingPlayerChoiceContext(), enemy.Creature, 6m, enemy.Creature, null);
                     }
 
-             
+                if (combatState.Enemies.Any(x => x.Monster is LagavulinMatriarch))
+                    foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is LagavulinMatriarch))
+                    {
+                        await PowerCmd.Apply<UnscrewPower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
+                    }
+
 
             #endregion
 
@@ -199,8 +204,15 @@ namespace spiretwist.spiretwistCode
                 {
                     await PowerCmd.Apply<CrackedEarthPower>(new ThrowingPlayerChoiceContext(), enemy.Creature, 2m, enemy.Creature, null);
                 }
+
             if (combatState.Enemies.Any(x => x.Monster is BowlbugRock))
                 foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is BowlbugRock))
+                {
+                    await PowerCmd.Apply<HitHardPower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
+                }
+
+            if (combatState.Enemies.Any(x => x.Monster is CalcifiedCultist || x.Monster is DampCultist))
+                foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is CalcifiedCultist || x.Monster is DampCultist))
                 {
                     await PowerCmd.Apply<HitHardPower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
                 }
@@ -217,10 +229,8 @@ namespace spiretwist.spiretwistCode
                     await PowerCmd.Apply<EnvenomPower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
                 }
 
-
-
             if (combatState.Enemies.Any(x => x.Monster is Fabricator))
-                foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is HunterKiller))
+                foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is Fabricator))
                 {
                     await PowerCmd.Apply<PowerInNumbersPower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
                 }
@@ -237,6 +247,8 @@ namespace spiretwist.spiretwistCode
                 {
                     await PowerCmd.Apply<UnscrewPower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
                 }
+
+
             
             if (combatState.Enemies.Any(x => x.Monster is Rocket))
                 foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is Rocket))
