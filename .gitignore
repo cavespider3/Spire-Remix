@@ -18,3 +18,4 @@ mono_crash.*.json
 .vs/
 /Properties
 /Properties
+Properties/PublishProfiles/FolderProfile.pubxml.user
