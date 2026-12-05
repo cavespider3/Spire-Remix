@@ -572,7 +572,7 @@ namespace spiretwist.spiretwistCode.Monsters
 
         public async Task ShowDialogueForMove(string moveId)
         {
-            LocString locString = MegaCrit.Sts2.Core.Random.Rng.Chaotic.NextItem(GetLinesForMove(moveId));
+            LocString locString = RunRng.Niche.NextItem(GetLinesForMove(moveId));
             if (locString != null)
             {
                 TalkCmd.Play(locString, base.Creature, VfxColor.Blue);
