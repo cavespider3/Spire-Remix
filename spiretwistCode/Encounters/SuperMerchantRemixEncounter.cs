@@ -40,7 +40,7 @@ public class SuperMerchantRemixEncounter : CustomEncounterModel
 
     protected override bool HasCustomBackground => false;
 
-    public override IReadOnlyList<string> Slots => ["backup2","merchant", "backup1"];
+    public override IReadOnlyList<string> Slots => ["second", "first", "merchant"];
 
     public override IEnumerable<MonsterModel> AllPossibleMonsters => [
         ModelDb.Monster<RemixFakeMerchantMonster>(),
@@ -56,6 +56,10 @@ public class SuperMerchantRemixEncounter : CustomEncounterModel
     ];
 
     public override int MinGoldReward => 300;
+    public override float GetCameraScaling()
+    {
+        return 0.89f;
+    }
 
     public override int MaxGoldReward => 300;
 

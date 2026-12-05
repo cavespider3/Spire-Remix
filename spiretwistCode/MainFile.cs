@@ -1,10 +1,13 @@
+using BaseLib.Patches.Content;
 using BaseLib.Utils;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.DevConsole.ConsoleCommands;
 using MegaCrit.Sts2.Core.Entities.Ascension;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Characters;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.UI;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Hooks;
@@ -41,11 +44,14 @@ namespace spiretwist.spiretwistCode
         public static MegaCrit.Sts2.Core.Logging.Logger Logger { get; } = new(ModId, MegaCrit.Sts2.Core.Logging.LogType.Generic);
 
         public static bool ModeActive = true;
+
+        [CustomEnum, KeywordProperties(AutoKeywordPosition.Before)]
+        public static CardKeyword Constant;
         public static void Initialize()
         {
-           
+
             var assembly = Assembly.GetExecutingAssembly();
-            
+
             //If you want to use scripts defined in your mod for Godot scenes, uncomment the following line.
             Godot.Bridge.ScriptManagerBridge.LookupScriptsInAssembly(assembly);
 
@@ -84,12 +90,12 @@ namespace spiretwist.spiretwistCode
 
         private static void Instance_RoomEntered()
         {
-            if (ModeActive && !RunManager.Instance.State.IsCustomGame)
+            if (ModeActive && !RunManager.Instance.State.IsCustomGame && RunManager.Instance.State.GameMode != GameMode.Dread)
             {
                 RemixTopBarConfig iconConfig = new RemixTopBarConfig(RunManager.Instance.State.Players.Count > 1);
                 NRun.Instance.GlobalUi.TopBar.ApplyAscensionIconConfig(iconConfig, "R" + RunManager.Instance.State.AscensionLevel.ToString());
             }
-           
+
         }
 
         private static void Instance_RunStarted(RunState obj)
@@ -105,22 +111,22 @@ namespace spiretwist.spiretwistCode
             if (lobby.GameMode == GameMode.Daily || lobby.GameMode == GameMode.Blitz) return;
 
 
-                MainFile.Logger.Warn("HAII!!!");
-                MainFile.Logger.Warn("attempting to add button");
-                MainFile.activator = new();
-                MainFile.activator.SetAnchorsPreset(Control.LayoutPreset.CenterTop);
-                MainFile.activator.SetOffsetsPreset(Control.LayoutPreset.CenterTop);
-                MainFile.activator.CustomMinimumSize = new(64, 64);
-                var image = new TextureRect();
-                image.Scale = Vector2.One / 4f;
-                MainFile.activator.AddChild(image);
-                image.Texture = GD.Load<Texture2D>("res://spiretwist/images/atlases/power_atlas.sprites/spiretwist-stonks_power.tres");
+            MainFile.Logger.Warn("HAII!!!");
+            MainFile.Logger.Warn("attempting to add button");
+            MainFile.activator = new();
+            MainFile.activator.SetAnchorsPreset(Control.LayoutPreset.CenterTop);
+            MainFile.activator.SetOffsetsPreset(Control.LayoutPreset.CenterTop);
+            MainFile.activator.CustomMinimumSize = new(64, 64);
+            var image = new TextureRect();
+            image.Scale = Vector2.One / 4f;
+            MainFile.activator.AddChild(image);
+            image.Texture = GD.Load<Texture2D>("res://spiretwist/images/atlases/power_atlas.sprites/spiretwist-stonks_power.tres");
 
-                shift();
-                var menu = ActiveScreenContext.Instance.GetCurrentScreen();
-                MainFile.Logger.Warn(menu.GetType().ToString());
-                (ActiveScreenContext.Instance.GetCurrentScreen() as NCharacterSelectScreen).AddChild(MainFile.activator);
-            
+            shift();
+            var menu = ActiveScreenContext.Instance.GetCurrentScreen();
+            MainFile.Logger.Warn(menu.GetType().ToString());
+            (ActiveScreenContext.Instance.GetCurrentScreen() as NCharacterSelectScreen).AddChild(MainFile.activator);
+
 
             if (lobby.NetService.Type == NetGameType.Singleplayer || lobby.NetService.Type == NetGameType.Host)
             {
@@ -128,7 +134,7 @@ namespace spiretwist.spiretwistCode
             }
 
         }
-         public static void shift()
+        public static void shift()
         {
             (MainFile.activator.GetChild(0) as TextureRect).Modulate = MainFile.ModeActive ? new(1, 1, 1) : new(0.5f, 0.5f, 0.5f);
             if (ActiveScreenContext.Instance.GetCurrentScreen() is not NCharacterSelectScreen) return;
@@ -141,7 +147,7 @@ namespace spiretwist.spiretwistCode
             }
             else
             {
-                if(lobby.Lobby.NetService.Type == NetGameType.Singleplayer)
+                if (lobby.Lobby.NetService.Type == NetGameType.Singleplayer)
                 {
                     lobby._ascensionPanel.SetFireRed();
                 }
@@ -151,13 +157,14 @@ namespace spiretwist.spiretwistCode
                 }
             }
         }
-        private static void Activator_ButtonDown() {
+        private static void Activator_ButtonDown()
+        {
             MainFile.ModeActive = !MainFile.ModeActive;
             shift();
         }
-       
+
     }
-    
+
     [HarmonyPatch(typeof(NMainMenu))]
     [HarmonyPatch("_Ready")]
     class NAscensionPanelPatcher
@@ -166,8 +173,32 @@ namespace spiretwist.spiretwistCode
         {
             NGame.Instance.MainMenu.SubmenuStack.StackModified += MainFile.SubmenuStack_StackModified;
         }
-       
-        
+
+
+    }
+
+    [HarmonyPatch(typeof(CardModel), nameof(CardModel.IsTransformable), MethodType.Getter)]
+    public static class ConstantCardKeyPatch
+    {
+        static void Postfix(ref CardModel __instance, ref bool __result)
+        {
+            if (__result)
+            {
+                __result = !__instance.Keywords.Contains(MainFile.Constant); // Overrides the returned value
+            }
+
+        }
+
+    }
+    [HarmonyPatch(typeof(CardSelectCmd), nameof(CardSelectCmd.FromHand))]
+    public static class ConstantSelectionCardKeyPatch
+    {
+        public static void Prefix(ref Func<CardModel,bool>? filter)
+        {
+            if (filter is null)
+                filter = (CardModel x) => !x.Keywords.Contains(MainFile.Constant);
+        }
+
     }
 
 }

@@ -109,22 +109,27 @@ namespace spiretwist.spiretwistCode.Monsters
         /// <summary>
         /// The potions the Remixed Fake Merchant can use in battle (the fucker also will only use potions if you have at least one avaliable slot)
         /// </summary>
-        public List<PotionSkill> potionUseTable = new List<PotionSkill>()
+        public List<PotionSkill> potionUseSelfTable = new List<PotionSkill>()
         {
-            new(ModelDb.Potion<WeakPotion>()),
-            new(ModelDb.Potion<VulnerablePotion>()),
-            new(ModelDb.Potion<PotionOfBinding>()),
             new(ModelDb.Potion<DexterityPotion>(),true,1),
             new(ModelDb.Potion<StrengthPotion>(),true,1),
             new(ModelDb.Potion<BlockPotion>(),true,3),
             new(ModelDb.Potion<FlexPotion>(),true,2),
             new(ModelDb.Potion<SpeedPotion>(),true,2),
-            new(ModelDb.Potion<PoisonPotion>(),true,1),
             new(ModelDb.Potion<BloodPotion>(),true,1),
             new(ModelDb.Potion<FyshOil>(),true,1),
             new(ModelDb.Potion<HeartOfIron>(),true,1),
             new(ModelDb.Potion<LiquidBronze>(),true,1),
+            new(ModelDb.Potion<GhostInAJar>(),true,1),
+        };
 
+        public List<PotionSkill> potionUseTable = new List<PotionSkill>()
+        {
+            new (ModelDb.Potion<WeakPotion>()),
+            new (ModelDb.Potion<VulnerablePotion>()),
+            new (ModelDb.Potion<PotionOfBinding>()),
+            new (ModelDb.Potion<ShacklingPotion>(),false,1),
+            new(ModelDb.Potion<PoisonPotion>(),false,3),
         };
 
         public MoveState _superangrystate;
@@ -155,6 +160,19 @@ namespace spiretwist.spiretwistCode.Monsters
             }
         }
 
+        public ConditionalBranchState _backupNowState2;
+        public ConditionalBranchState BackupNowState2
+        {
+            get
+            {
+                return _backupNowState2;
+            }
+            set
+            {
+                AssertMutable();
+                _backupNowState2 = value;
+            }
+        }
 
         public bool CanSummon => base.CombatState.GetTeammatesOf(base.Creature).Count((Creature c) => c.IsAlive) < 3;
 
@@ -203,18 +221,29 @@ namespace spiretwist.spiretwistCode.Monsters
             MoveState moveState = new MoveState("GAIN_MISSED_RELICS_OPENER_MOVE", OpeningRelicGainMove, new UnknownIntent());
             MoveState moveState2 = new MoveState("GAIN_MISSED_RELICS_PASSIVE_MOVE", PassiveRelicGainMove, new UnknownIntent());
             BackupNowState = new("RELIC_BACKUP_MOVE");
+            BackupNowState2 = new("RELIC_BACKUP_MOVE_PHASE_2_MOVE");
             SuperAngryState = new MoveState("ENRAGE_MORE_MOVE", RecruitBackupButAngry, new UnknownIntent(), new HealIntent());
             MoveState moveState3 = new MoveState("RECRUIT_MOVE", RecruitBackup, new SummonIntent());
+            MoveState moveState3c = new MoveState("RECRUIT_MOVE_PHASE_2_MOVE", RecruitBackup, new SummonIntent());
             MoveState moveState3a = new MoveState("RECRUIT_RELIC_MOVE", RecruitBackup, new SummonIntent());
+            MoveState moveState3b = new MoveState("RECRUIT_RELIC_PHASE_2_MOVE", RecruitBackup, new SummonIntent());
 
-            MoveState moveState4 = new MoveState("POTION_THROW_MOVE", PotionKarmaMove, new DebuffIntent());
-            MoveState moveState4a = new MoveState("POTION_THROW_MOVE_FIRST", PotionKarmaMove, new DebuffIntent());
+            MoveState moveState4 = new MoveState("POTION_THROW_MOVE", PotionKarmaMovePlayers, new DebuffIntent());
+            MoveState moveState4a = new MoveState("POTION_THROW_MOVE_FIRST", PotionKarmaMoveAllies, new BuffIntent());
 
             MoveState moveState5 = new MoveState("SWIPE_MOVE", SwipeMove, new SingleAttackIntent(SwipeDamage));
+            MoveState moveState5b = new MoveState("SWIPE_MOVE2", SwipeMove, new SingleAttackIntent(SwipeDamage));
             MoveState moveState5a = new MoveState("SWIPE_MOVE_FIRST", SwipeMove, new SingleAttackIntent(SwipeDamage));
             MoveState moveState6 = new MoveState("SPEW_COINS_MOVE", SpewCoinsMove, new MultiAttackIntent(2, 8));
+            MoveState moveState6a = new MoveState("SPEW_COINS_MOVE2", SpewCoinsMove, new MultiAttackIntent(2, 8));
             MoveState moveState7 = new MoveState("THROW_RELIC_MOVE", ThrowRelicMove, new SingleAttackIntent(ThrowRelicDamage), new DebuffIntent());
+            MoveState moveState7a = new MoveState("THROW_RELIC_MOVE2", ThrowRelicMove, new SingleAttackIntent(ThrowRelicDamage), new DebuffIntent());
             MoveState moveState8 = new MoveState("ENRAGE_MOVE", EnrageMove, new BuffIntent());
+
+            MoveState moveStatePhase2_1 = new MoveState("SWIPE_MOVE3", SwipeMove, new SingleAttackIntent(SwipeDamage));
+            MoveState moveStatePhase2_2 = new MoveState("SPEW_COINS_MOVE3", SpewCoinsMove, new MultiAttackIntent(2, 8));
+            MoveState moveStatePhase2_3 = new MoveState("THROW_RELIC_MOVE3", ThrowRelicMove, new SingleAttackIntent(ThrowRelicDamage), new DebuffIntent());
+
 
             ConditionalBranchState phase1loop1 = new("phase_1_cycle_1_loop");
             phase1loop1.AddState(moveState4, () => StoleRelic);
@@ -224,53 +253,75 @@ namespace spiretwist.spiretwistCode.Monsters
             BackupNowState.AddState(moveState3, () => CanSummon);
             BackupNowState.AddState(moveState4, () => !CanSummon);
 
+            BackupNowState2.AddState(moveState3b, () => CanSummon);
+            BackupNowState2.AddState(moveStatePhase2_1, () => !CanSummon);
 
 
             RandomBranchState randomBranchState2 = new RandomBranchState("phase_1_cycle_2");
-            randomBranchState2.AddBranch(moveState5, MoveRepeatType.CannotRepeat);
-            randomBranchState2.AddBranch(moveState6, MoveRepeatType.CannotRepeat);
-            randomBranchState2.AddBranch(moveState7, MoveRepeatType.CannotRepeat);
-            randomBranchState2.AddBranch(moveState3, 2, MoveRepeatType.CannotRepeat);
-
-
+            randomBranchState2.AddBranch(moveState5b, MoveRepeatType.CannotRepeat);
+            randomBranchState2.AddBranch(moveState6a, MoveRepeatType.CannotRepeat);
+            randomBranchState2.AddBranch(moveState7a, MoveRepeatType.CannotRepeat);
+  
             RandomBranchState randomBranchState = new RandomBranchState("phase_1_cycle_1");
             randomBranchState.AddBranch(moveState5,MoveRepeatType.CannotRepeat);
             randomBranchState.AddBranch(moveState6,MoveRepeatType.CannotRepeat);
             randomBranchState.AddBranch(moveState7,MoveRepeatType.CannotRepeat);
-            randomBranchState.AddBranch(phase1loop1,2,MoveRepeatType.CannotRepeat);
-
+ 
             moveState2.FollowUpState = randomBranchState2;
             moveState4.FollowUpState = randomBranchState2;
             moveState3.FollowUpState = moveState8;
             moveState8.FollowUpState = randomBranchState;
 
-            moveState5.FollowUpState = randomBranchState;
-            moveState6.FollowUpState = randomBranchState;
-            moveState7.FollowUpState = randomBranchState;
+            moveState5.FollowUpState = phase1loop1;
+            moveState6.FollowUpState = phase1loop1;
+            moveState7.FollowUpState = phase1loop1;
+
+            moveState5b.FollowUpState = moveState3;
+            moveState6a.FollowUpState = moveState3;
+            moveState7a.FollowUpState = moveState3;
+
             moveState.FollowUpState = moveState5a;
             moveState5a.FollowUpState = moveState4a;
             moveState4a.FollowUpState = randomBranchState;
             BackupNowState.AddState(randomBranchState, () => !CanSummon);
             BackupNowState.AddState(moveState4, () => CanSummon);
             moveState3a.FollowUpState = randomBranchState;
-            SuperAngryState.FollowUpState = randomBranchState;
+            SuperAngryState.FollowUpState = moveStatePhase2_1;
+
+            moveStatePhase2_1.FollowUpState = moveStatePhase2_2;
+            moveStatePhase2_2.FollowUpState = moveStatePhase2_3;
+            moveStatePhase2_3.FollowUpState = moveState3c;
+            moveState3c.FollowUpState = moveStatePhase2_1;
+
+            moveState3b.FollowUpState = moveStatePhase2_1;
 
             list.Add(moveState);
             list.Add(moveState2);
             list.Add(BackupNowState);
             list.Add(SuperAngryState);
+
             list.Add(moveState3);
             list.Add(moveState3a);
+            list.Add(moveState3b);
+            list.Add(moveState3c);
             list.Add(moveState4);
             list.Add(moveState4a);
             list.Add(moveState5);
             list.Add(moveState5a);
+            list.Add(moveState5b);
+            list.Add(moveState6a);
+            list.Add(moveState7a);
             list.Add(moveState6);
             list.Add(moveState7);
             list.Add(moveState8);
             list.Add(phase1loop1);
             list.Add(randomBranchState);
             list.Add(randomBranchState2);
+
+            
+            list.Add(moveStatePhase2_1);
+            list.Add(moveStatePhase2_2);
+            list.Add(moveStatePhase2_3);
             return new MonsterMoveStateMachine(list, moveState);
         }
 
@@ -311,41 +362,126 @@ namespace spiretwist.spiretwistCode.Monsters
             await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), base.Creature, 2m, base.Creature, null);
         }
 
-        public async Task PotionKarmaMove(IReadOnlyList<Creature> targets)
+        public async Task PotionKarmaMoveAllies(IReadOnlyList<Creature> targets)
         {
+            Creature creature = RunRng.MonsterAi.NextItem(CombatState.Enemies.Where(x => x.IsAlive));
+            PotionSkill item =  RunRng.MonsterAi.NextItem(potionUseSelfTable.FindAll(x => x.maxUses != 0));
+            item.maxUses -= 1;
             await ShowDialogueForMove("ENRAGE");
-            foreach (var creature in targets)
+                
+            NCreature nCreature = NCombatRoom.Instance?.GetCreatureNode(this.Creature);
+            Vector2 targetPosition = Vector2.Zero;
+            targetPosition = (NCombatRoom.Instance?.GetCreatureNode(creature))?.GetBottomOfHitbox() ?? Vector2.Zero;
+            Vector2 sourcePosition = nCreature?.VfxSpawnPosition ?? Vector2.Zero;
+            NItemThrowVfx child = NItemThrowVfx.Create(sourcePosition, targetPosition, item.potion.Image);
+            NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(child);
+            await Cmd.Wait(0.5f);
+            switch (item.potion)
             {
-                await CreatureCmd.TriggerAnim(base.Creature, "throw", 0.5f);
-                NCreature nCreature = NCombatRoom.Instance?.GetCreatureNode(this.Creature);
-                Vector2 targetPosition = Vector2.Zero;
-                targetPosition = (NCombatRoom.Instance?.GetCreatureNode(creature))?.GetBottomOfHitbox() ?? Vector2.Zero;
-                Vector2 sourcePosition = nCreature?.VfxSpawnPosition ?? Vector2.Zero;
-                NItemThrowVfx child = NItemThrowVfx.Create(sourcePosition, targetPosition, ModelDb.Potion<WeakPotion>().Image);
-                NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(child);
-                await Cmd.Wait(0.5f);
-                await PowerCmd.Apply<WeakPower>(new ThrowingPlayerChoiceContext(), creature, 3m, base.Creature, null);
+                case DexterityPotion:
+                        await PowerCmd.Apply<DexterityPower>(new ThrowingPlayerChoiceContext(), creature, 2m, base.Creature, null);
+                    break;
+                case StrengthPotion:
+                    await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), creature, 2m, base.Creature, null);
+                    break;
+                case BlockPotion:
+                    await CreatureCmd.GainBlock(creature, 12m, MegaCrit.Sts2.Core.ValueProps.ValueProp.Unpowered, null);
+                    break;
+                case FlexPotion:
+                    await PowerCmd.Apply<FlexPotionPower>(new ThrowingPlayerChoiceContext(), creature, 5m, base.Creature, null);
+                    break;
+                case SpeedPotion:
+                    await PowerCmd.Apply<SpeedPotionPower>(new ThrowingPlayerChoiceContext(), creature, 5m, base.Creature, null);
+                    break;
+                case BloodPotion:
+                    await CreatureCmd.Heal(creature, creature.MaxHp / 5m);
+                    break;
+                case FyshOil:
+                    await PowerCmd.Apply<DexterityPower>(new ThrowingPlayerChoiceContext(), creature, 1m, base.Creature, null);
+                    await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), creature, 1m, base.Creature, null);
+                    break;
+                case HeartOfIron:
+                    await PowerCmd.Apply<PlatingPower>(new ThrowingPlayerChoiceContext(), creature, 7m, base.Creature, null);
+                    break;
+                case LiquidBronze:
+                    await PowerCmd.Apply<ThornsPower>(new ThrowingPlayerChoiceContext(), creature, 3m, base.Creature, null);
+                    break;
+                case GhostInAJar:
+                    await PowerCmd.Apply<IntangiblePower>(new ThrowingPlayerChoiceContext(), creature, 1m, base.Creature, null);
+                    break;
+                default:
+                    break;
             }
             StoleRelic = false;
         }
 
+
+        public async Task PotionKarmaMovePlayers(IReadOnlyList<Creature> targets)
+        {
+            await ShowDialogueForMove("ENRAGE");
+            foreach (var creature in targets)
+            {
+                PotionSkill item = RunRng.MonsterAi.NextItem(potionUseTable.FindAll(x => x.maxUses != 0));
+                item.maxUses -= 1;
+                NCreature nCreature = NCombatRoom.Instance?.GetCreatureNode(this.Creature);
+                Vector2 targetPosition = Vector2.Zero;
+                targetPosition = (NCombatRoom.Instance?.GetCreatureNode(creature))?.GetBottomOfHitbox() ?? Vector2.Zero;
+                Vector2 sourcePosition = nCreature?.VfxSpawnPosition ?? Vector2.Zero;
+                NItemThrowVfx child = NItemThrowVfx.Create(sourcePosition, targetPosition, item.potion.Image);
+                NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(child);
+                await Cmd.Wait(0.5f);
+                switch (item.potion)
+                {
+                    case WeakPotion:
+                        await PowerCmd.Apply<WeakPower>(new ThrowingPlayerChoiceContext(), creature, 3m, base.Creature, null);
+                        break;
+                    case VulnerablePotion:
+                        await PowerCmd.Apply<VulnerablePower>(new ThrowingPlayerChoiceContext(), creature, 3m, base.Creature, null);
+                        break;
+                    case ShacklingPotion:
+                        await PowerCmd.Apply<ShacklingPotionPower>(new ThrowingPlayerChoiceContext(), creature, 7m, base.Creature, null);
+                        break;
+                    case PoisonPotion:
+                        await PowerCmd.Apply<PoisonPower>(new ThrowingPlayerChoiceContext(), creature, 6m, base.Creature, null);
+                        break;
+                    case PotionShapedRock:
+                        await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), creature, 15m, MegaCrit.Sts2.Core.ValueProps.ValueProp.Move,Creature);
+                        break;
+                    case PotionOfBinding:
+                        await PowerCmd.Apply<WeakPower>(new ThrowingPlayerChoiceContext(), creature, 1m, base.Creature, null);
+                        await PowerCmd.Apply<VulnerablePower>(new ThrowingPlayerChoiceContext(), creature, 1m, base.Creature, null);
+                        break;
+                    default:
+                        break;
+                }
+            }
+            StoleRelic = false;
+        }
+
+
+
         public async Task RecruitBackupButAngry(IReadOnlyList<Creature> targets)
         {
             juzuMode = false;
-            await CreatureCmd.SetCurrentHp(this.Creature,this.Creature.MaxHp * 0.75m);
+            //await CreatureCmd.SetCurrentHp(this.Creature,this.Creature.MaxHp * 0.5m);
             await ShowDialogueForMove("THROW_RELIC");
             await CreatureCmd.TriggerAnim(base.Creature, "Cast", 0.5f);
-            
 
-        LoopPower:
+
             if (base.CombatState.IsLiveCombat())
             {
+                for (int i = 0; i < 2; i++)
+                {
+                    if (base.CombatState.Encounter.GetNextSlot(base.CombatState) == string.Empty)
+                        break;
                 List<MonsterModel> items = summonlist.ToList();
                 Creature target = await CreatureCmd.Add(base.RunRng.MonsterAi.NextItem(items).ToMutable(), base.CombatState, CombatSide.Enemy, base.CombatState.Encounter.GetNextSlot(base.CombatState));
                 await PowerCmd.Apply<MinionPower>(new ThrowingPlayerChoiceContext(), target, 1m, base.Creature, null);
-                if (target.MaxHp > 100m)
+
+                    if (target.MaxHp > 100m)
                     await CreatureCmd.LoseMaxHp(new ThrowingPlayerChoiceContext(), target, target.MaxHp / 1.5m, null);
-                if (CanSummon) goto LoopPower;
+                await Cmd.Wait(0.5f);
+                }
             }
             await GainMissedRelic(targets, 6);
         }
@@ -362,6 +498,8 @@ namespace spiretwist.spiretwistCode.Monsters
                 await PowerCmd.Apply<MinionPower>(new ThrowingPlayerChoiceContext(), target, 1m, base.Creature, null);
                 if (target.MaxHp > 100m)
                     await CreatureCmd.LoseMaxHp(new ThrowingPlayerChoiceContext(), target, target.MaxHp / 2, null);
+
+                await Cmd.Wait(0.5f);
             }
         }
 

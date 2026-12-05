@@ -33,7 +33,7 @@ namespace spiretwist.spiretwistCode.TweakedPowers
 
         public override PowerInstanceType InstanceType => PowerInstanceType.Instanced;
         public override int DisplayAmount => DynamicVars["Countdown"].IntValue;
-        protected override IEnumerable<DynamicVar> CanonicalVars => [(new DynamicVar("Countdown", 2m))];
+        protected override IEnumerable<DynamicVar> CanonicalVars => [(new DynamicVar("Countdown", 2m)), (new DynamicVar("count", 3m))];
 
         protected override IEnumerable<IHoverTip> ExtraHoverTips => [(HoverTipFactory.FromPower<TangledPower>())];
 

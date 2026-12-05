@@ -63,7 +63,10 @@
     </ItemGroup>
 
     <ItemGroup>
+      <AdditionalFiles Remove="spiretwist\localization\eng\cards.json" />
+      <AdditionalFiles Remove="spiretwist\localization\eng\card_keywords.json" />
       <AdditionalFiles Remove="spiretwist\localization\eng\encounters.json" />
+      <AdditionalFiles Remove="spiretwist\localization\eng\intentgraph.json" />
       <AdditionalFiles Remove="spiretwist\localization\eng\monsters.json" />
     </ItemGroup>
 

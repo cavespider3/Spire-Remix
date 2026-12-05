@@ -93,7 +93,7 @@ namespace spiretwist.spiretwistCode
                 if (combatState.Enemies.Any(x => x.Monster is TwigSlimeM))
                     foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is TwigSlimeM))
                 {
-                    await PowerCmd.Apply<ThornsPower>(new ThrowingPlayerChoiceContext(), enemy, 2m, enemy, null);
+                    await PowerCmd.Apply<ThornsPower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
                 }
 
                 if (combatState.Enemies.Any(x => x.Monster is Wriggler))
@@ -131,14 +131,19 @@ namespace spiretwist.spiretwistCode
                             await PowerCmd.Apply(new ThrowingPlayerChoiceContext(), witheringPresencePower, enemy, 6m, enemy, null);
                         }
                     }
+                if (combatState.Enemies.Any(x => x.Monster is Byrdonis))
+                foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is Byrdonis))
+                {
+                    await PowerCmd.Apply<ArmourVulnerablePower>(new ThrowingPlayerChoiceContext(), enemy, 50m, enemy, null);
+                }
 
-                //if (combatState.Enemies.Any(x => x.Monster is PhrogParasite))
-                //    foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is PhrogParasite))
-                //    {
-                //        await PowerCmd.Apply<NoxiousFumesPower>(new ThrowingPlayerChoiceContext(), enemy, 2m, enemy, null);
-                //    }
+            //if (combatState.Enemies.Any(x => x.Monster is PhrogParasite))
+            //    foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is PhrogParasite))
+            //    {
+            //        await PowerCmd.Apply<NoxiousFumesPower>(new ThrowingPlayerChoiceContext(), enemy, 2m, enemy, null);
+            //    }
 
-                if (combatState.Enemies.Any(x => x.Monster is KinFollower || x.Monster is TrackerRubyRaider))
+            if (combatState.Enemies.Any(x => x.Monster is KinFollower || x.Monster is TrackerRubyRaider))
                     foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is KinFollower || x.Monster is TrackerRubyRaider))
                     {
                         await PowerCmd.Apply<TrackingPower>(new ThrowingPlayerChoiceContext(), enemy, 25m, enemy, null);
@@ -147,11 +152,16 @@ namespace spiretwist.spiretwistCode
                 if (combatState.Enemies.Any(x => x.Monster is KinPriest))
                     foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is KinPriest))
                     {
-                        await PowerCmd.Apply<TrackingPower>(new ThrowingPlayerChoiceContext(), enemy, 33m, enemy, null);
+                        await PowerCmd.Apply<PowerInNumbersPower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
                     }
-                #endregion
-                #region Act 1b
-                if (combatState.Enemies.Any(x => x.Monster is SludgeSpinner))
+                if (combatState.Enemies.Any(x => x.Monster is CeremonialBeast))
+                    foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is CeremonialBeast))
+                    {
+                        await PowerCmd.Apply<UnscrewPower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
+                    }
+            #endregion
+            #region Act 1b
+            if (combatState.Enemies.Any(x => x.Monster is SludgeSpinner))
                     foreach (Player enemy in combatState.Players)
                     {
                         await PowerCmd.Apply<WetPower>(new ThrowingPlayerChoiceContext(), enemy.Creature, 5m, enemy.Creature, null);
@@ -165,7 +175,7 @@ namespace spiretwist.spiretwistCode
                 if (combatState.Enemies.Any(x => x.Monster is PhantasmalGardener))
                     foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is PhantasmalGardener))
                     {
-                        await PowerCmd.Apply<SneakyPower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
+                        await PowerCmd.Apply<PowerInNumbersPower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
                     }
 
                 if (combatState.Enemies.Any(x => x.Monster is TerrorEel))
@@ -180,36 +190,67 @@ namespace spiretwist.spiretwistCode
                         await PowerCmd.Apply<WetPower>(new ThrowingPlayerChoiceContext(), enemy.Creature, 3m, enemy.Creature, null);
                     }
 
-
+             
 
             #endregion
 
-            //if (combatState.Enemies.Any(x => x.Monster is BowlbugRock))
-            //    foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is BowlbugRock))
-            //    {
-            //        await PowerCmd.Apply<StrengthMelterPower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
-            //    }
+            if (combatState.Enemies.Any(x => x.Monster is Tunneler))
+                foreach (Player enemy in combatState.Players)
+                {
+                    await PowerCmd.Apply<CrackedEarthPower>(new ThrowingPlayerChoiceContext(), enemy.Creature, 2m, enemy.Creature, null);
+                }
+            if (combatState.Enemies.Any(x => x.Monster is BowlbugRock))
+                foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is BowlbugRock))
+                {
+                    await PowerCmd.Apply<HitHardPower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
+                }
+
+            if (combatState.Enemies.Any(x => x.Monster is BowlbugNectar))
+                foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is BowlbugNectar))
+                {
+                    await PowerCmd.Apply<ArmourVulnerablePower>(new ThrowingPlayerChoiceContext(), enemy, 25m, enemy, null);
+                }
 
             if (combatState.Enemies.Any(x => x.Monster is HunterKiller))
-                    foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is HunterKiller))
+                foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is HunterKiller))
+                {
+                    await PowerCmd.Apply<EnvenomPower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
+                }
+
+
+
+            if (combatState.Enemies.Any(x => x.Monster is Fabricator))
+                foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is HunterKiller))
+                {
+                    await PowerCmd.Apply<PowerInNumbersPower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
+                }
+
+            //if (combatState.Enemies.Any(x => x.Monster is Entomancer))
+            //    foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is Entomancer))
+            //    {
+            //        await PowerCmd.Apply<RemixArsenalPower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
+            //    }
+
+            //Evil.
+            if (combatState.Enemies.Any(x => x.Monster is Crusher))
+                foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is Crusher))
+                {
+                    await PowerCmd.Apply<UnscrewPower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
+                }
+            
+            if (combatState.Enemies.Any(x => x.Monster is Rocket))
+                foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is Rocket))
+                {
+                    await PowerCmd.Apply<ArmourVulnerablePower>(new ThrowingPlayerChoiceContext(), enemy, 20m, enemy, null);
+                }
+
+            if (combatState.Enemies.Any(x => x.Monster is DecimillipedeSegment))
+                    foreach (Player enemy in combatState.Players)
                     {
-                        await PowerCmd.Apply<EnvenomPower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
+                        await PowerCmd.Apply<CrackedEarthPower>(new ThrowingPlayerChoiceContext(), enemy.Creature, 3m, enemy.Creature, null);
                     }
 
-                //if (combatState.Enemies.Any(x => x.Monster is Entomancer))
-                //    foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is Entomancer))
-                //    {
-                //        await PowerCmd.Apply<RemixArsenalPower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
-                //    }
-
-                //Evil.
-                if (combatState.Enemies.Any(x => x.Monster is DecimillipedeSegment))
-                    foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is DecimillipedeSegment))
-                    {
-                        await PowerCmd.Apply<RegenPower>(new ThrowingPlayerChoiceContext(), enemy, 4m, enemy, null);
-                    }
-
-                if (combatState.Enemies.Any(x => x.Monster is KnowledgeDemon))
+            if (combatState.Enemies.Any(x => x.Monster is KnowledgeDemon))
                     foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is KnowledgeDemon))
                     {
                         await PowerCmd.Apply<VitalSparkPower>(new ThrowingPlayerChoiceContext(), enemy, 2m, enemy, null);
@@ -229,11 +270,11 @@ namespace spiretwist.spiretwistCode
                     }
                 }
                 //TODO: change to unique power that works like anger, but for status
-                if (combatState.Enemies.Any(x => x.Monster is TheInsatiable))
-                    foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is TheInsatiable))
-                    {
-                        await PowerCmd.Apply<EnragePower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
-                    }
+                //if (combatState.Enemies.Any(x => x.Monster is TheInsatiable))
+                //    foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is TheInsatiable))
+                //    {
+                //        await PowerCmd.Apply<EnragePower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
+                //    }
 
                 if (combatState.Enemies.Any(x => x.Monster is Aeonglass))
                     foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is Aeonglass))
@@ -245,9 +286,13 @@ namespace spiretwist.spiretwistCode
                             await PowerCmd.Apply(new ThrowingPlayerChoiceContext(), countdown, enemy, 2m, enemy, null);
                         }
                     }
+            if (combatState.Enemies.Any(x => x.Monster is MechaKnight))
+                foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is MechaKnight))
+                {
+                    await PowerCmd.Apply<ArmourVulnerablePower>(new ThrowingPlayerChoiceContext(), enemy, 20m, enemy, null);
+                }
 
-
-                if (combatState.Enemies.Any(x => x.Monster is SoulNexus))
+            if (combatState.Enemies.Any(x => x.Monster is SoulNexus))
                     foreach (Player enemy in combatState.Players)
                     {
                         await PowerCmd.Apply<FakeDeckPower>(new ThrowingPlayerChoiceContext(), enemy.Creature, 1m, enemy.Creature, null);
@@ -268,6 +313,8 @@ namespace spiretwist.spiretwistCode
                             await PowerCmd.Apply<WetPower>(new ThrowingPlayerChoiceContext(), frend.Creature, 4m, frend.Creature, null);
                         }
                 }
+
+
 
                 //Lol. Lmao, even.
                 //superboss moment

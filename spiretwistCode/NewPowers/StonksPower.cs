@@ -373,7 +373,7 @@ namespace spiretwist.spiretwistCode.NewPowers
                     await CreatureCmd.LoseMaxHp(choiceContext,Owner, 9m,null);
                     break;
                 case BeltBuckle _:
-                    await PowerCmd.Apply<DexterityPower>(choiceContext, Owner, 2m, Owner, null);
+                    //await PowerCmd.Apply<DexterityPower>(choiceContext, Owner, 2m, Owner, null);
                     break;
                 case LeesWaffle _:
                     await CreatureCmd.GainMaxHp(Owner,7m);
@@ -398,7 +398,10 @@ namespace spiretwist.spiretwistCode.NewPowers
                 case MegaCrit.Sts2.Core.Models.Relics.PaelsLegion:
                 case VitruvianMinion:
                 case FurCoat:
-                    await CreatureCmd.Stun(base.Owner, ((RemixFakeMerchantMonster)base.Owner.Monster).BackupNowState.BranchId);
+                    if (Phase2Mode) 
+                        await CreatureCmd.Stun(base.Owner, ((RemixFakeMerchantMonster)base.Owner.Monster).BackupNowState.BranchId);
+                    else
+                        await CreatureCmd.Stun(base.Owner, ((RemixFakeMerchantMonster)base.Owner.Monster).BackupNowState2.BranchId);
                     break;
                 default:
                     break;

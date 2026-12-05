@@ -2,12 +2,39 @@
   "SPIRETWIST-REMIX_COUNTDOWN_POWER.description": "At the start of your turn, apply [blue]6[/blue] [gold]Doom[/gold] to all players.",
   "SPIRETWIST-REMIX_COUNTDOWN_POWER.smartDescription": "At the start of your turn, apply [blue]{Amount}[/blue] [gold]Doom[/gold] to all players.",
   "SPIRETWIST-REMIX_COUNTDOWN_POWER.title": "Countdown",
+
   "SPIRETWIST-REMIX_RAVENOUS_POWER.description": "When an enemy dies, this creature immediately eats it, becoming [gold]Stunned[/gold] and gaining [blue]1[/blue] [gold]Strength[/gold].",
   "SPIRETWIST-REMIX_RAVENOUS_POWER.smartDescription": "When an enemy dies, {OwnerName} immediately eats it, becoming [gold]Stunned[/gold] and gaining [blue]{Amount}[/blue] [gold]Strength[/gold].",
   "SPIRETWIST-REMIX_RAVENOUS_POWER.title": "Ravenous",
+
   "SPIRETWIST-BLOCK_MELTER_POWER.description": "Whenever this creature deals blocked attack damage to you, you lose [blue]1[/blue] [gold]Dexterity[/gold].",
   "SPIRETWIST-BLOCK_MELTER_POWER.smartDescription": "Whenever [gold]{OwnerName}[/gold] deals blocked attack damage to you, you lose [blue]{Amount}[/blue] [gold]Dexterity[/gold].",
   "SPIRETWIST-BLOCK_MELTER_POWER.title": "Dissolvant",
+
+  "SPIRETWIST-UNSCREW_POWER.description": "If this creature's attack breaks a player's block, that player gains [blue]1[/blue] [gold]Frail[/gold].",
+  "SPIRETWIST-UNSCREW_POWER.smartDescription": "If [gold]{OwnerName}'s[/gold] attack breaks your block, you gain [blue]{Amount}[/blue] [gold]Frail[/gold].",
+  "SPIRETWIST-UNSCREW_POWER.title": "Armour Crush",
+
+  "SPIRETWIST-ARMOUR_VULNERABLE_POWER.description": "This creature's attack deals [blue]50%[/blue] more damage when fully blocked.",
+  "SPIRETWIST-ARMOUR_VULNERABLE_POWER.smartDescription": "[gold]{OwnerName}'s[/gold] attack deals [blue]{Amount}%[/blue] more damage when fully blocked.",
+  "SPIRETWIST-ARMOUR_VULNERABLE_POWER.title": "Piercing",
+
+  "SPIRETWIST-HIT_HARD_POWER.description": "If this creature's attack breaks a player's block, that player gains [blue]1[/blue] [gold]Weak[/gold] and [blue]1[/blue] [gold]Vulnerable[/gold]",
+  "SPIRETWIST-HIT_HARD_POWER.smartDescription": "If [gold]{OwnerName}'s[/gold] breaks your block, you gain [blue]{Amount}[/blue] [gold]Weak[/gold] and [blue]{Amount}[/blue] [gold]Vulnerable[/gold]",
+  "SPIRETWIST-HIT_HARD_POWER.title": "Knockback",
+
+  "SPIRETWIST-CRACKED_EARTH_POWER.description": "At the start of combat and when you shuffle your [gold]Draw Pile[/gold], [blue]2[/blue] [gold]Stones[/gold] are added into your [gold]Discard Pile[/gold].",
+  "SPIRETWIST-CRACKED_EARTH_POWER.smartDescription": "At the start of combat and when you shuffle your [gold]Draw Pile[/gold], [blue]{Amount}[/blue] [gold]Stones[/gold] are added into your [gold]Discard Pile[/gold].",
+  "SPIRETWIST-CRACKED_EARTH_POWER.title": "Fissure",
+
+  "SPIRETWIST-ARMS_RACE_POWER.description": "Whenever a new power is played, this creature gains [blue]1[/blue] [gold]Strength[/gold]",
+  "SPIRETWIST-ARMS_RACE_POWER.smartDescription": "Whenever a new power is played, [gold]{OwnerName}[/gold] gains [blue]{Amount}[/blue] [gold]Strength[/gold]",
+  "SPIRETWIST-ARMS_RACE_POWER.title": "Arms Race",
+
+  "SPIRETWIST-POWER_IN_NUMBERS_POWER.description": "For each creature in combat not including itself, this creature gains [blue]1[/blue] [gold]Strength[/gold], but takes [blue]25%[/blue] more damage from Attacks.",
+  "SPIRETWIST-POWER_IN_NUMBERS_POWER.smartDescription": "For each creature in combat not including itself, [gold]{OwnerName}[/gold] gains [blue]1[/blue] [gold]Strength[/gold], but takes [blue]25%[/blue] more damage from Attacks.{Confidence:cond:>0? (Receives [blue]{Confidence}%[/blue] more damage)|}",
+  "SPIRETWIST-POWER_IN_NUMBERS_POWER.title": "Power in Numbers",
+
   "SPIRETWIST-REMIX_ROLLING_BOULDER_POWER.description": "At the start of your turn, deal [blue]1[/blue] damage to ALL players and increase this damage by [blue]2[/blue].",
   "SPIRETWIST-REMIX_ROLLING_BOULDER_POWER.smartDescription": "At the start of your turn, deal [blue]{Amount}[/blue] damage to ALL players and increase this damage by [blue]{Damage}[/blue].",
   "SPIRETWIST-REMIX_ROLLING_BOULDER_POWER.title": "Rolling Boulder",
@@ -17,9 +44,9 @@
   "SPIRETWIST-WET_POWER.description": "Every 3 cards drawn, the next card is discarded instead.",
   "SPIRETWIST-WET_POWER.smartDescription": "Every [blue]{Amount}[/blue] cards drawn, the next card is discarded instead and cost an additional {energyPrefix:energyIcons(1)} for the rest of combat.",
   "SPIRETWIST-WET_POWER.title": "Waterlogged",
-  "SPIRETWIST-REMIX_TANGLED_POWER.description": "Attacks cost [blue]1[/blue] additional [gold]Energy[/gold] this turn.",
-  "SPIRETWIST-REMIX_TANGLED_POWER.smartDescription": "Attacks cost an additional {Amount:energyIcons()} {Amount:plural:this turn|for {} turns}.",
-  "SPIRETWIST-REMIX_TANGLED_POWER.title": "Tangled",
+  "SPIRETWIST-REMIX_TANGLED_POWER.description": "Every [blue]3[/blue] turns, all players gain [gold]Tangled[/gold].",
+  "SPIRETWIST-REMIX_TANGLED_POWER.smartDescription": "Every [blue]{count}[/blue] turns, all players gain [gold]Tangled[/gold].",
+  "SPIRETWIST-REMIX_TANGLED_POWER.title": "Entanglement",
   "SPIRETWIST-FAKE_DECK_POWER.description": "[blue]25%[/blue] of non [gold]Ethereal[/gold] cards your [gold]Draw Pile[/gold] are made [gold]Ethereal[/gold] and cost an additional {Amount:energyIcons()} when shuffled. Cards already [gold]Ethereal[/gold] are not affected.",
   "SPIRETWIST-FAKE_DECK_POWER.smartDescription": "[blue]25%[/blue] of non [gold]Ethereal[/gold] cards your [gold]Draw Pile[/gold] are made [gold]Ethereal[/gold] and cost an additional {Amount:energyIcons() when shuffled. Cards already [gold]Ethereal[/gold] are not affected.",
   "SPIRETWIST-FAKE_DECK_POWER.title": "Phantom Deck",

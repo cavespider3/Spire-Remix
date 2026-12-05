@@ -10,10 +10,10 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="merchant" type="Marker2D" parent="."]
-position = Vector2(1200, 700)
+position = Vector2(1504, 700)
 
-[node name="backup1" type="Marker2D" parent="."]
-position = Vector2(1542, 699)
+[node name="first" type="Marker2D" parent="."]
+position = Vector2(1890, 718)
 
-[node name="backup2" type="Marker2D" parent="."]
-position = Vector2(845, 696)
+[node name="second" type="Marker2D" parent="."]
+position = Vector2(1089, 715)
