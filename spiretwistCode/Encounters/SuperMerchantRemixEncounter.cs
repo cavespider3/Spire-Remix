@@ -20,7 +20,7 @@ namespace spiretwist.spiretwistCode.Encounters;
 public class SuperMerchantRemixEncounter : CustomEncounterModel
 {
     public override bool IsValidForAct(ActModel act) {
-        return act.ActNumber() == 4;
+        return true;
     }
 
     public const string _merchantSlot = "merchant";
