@@ -7,16 +7,16 @@
   "SPIRETWIST-REMIX_RAVENOUS_POWER.smartDescription": "When an enemy dies, {OwnerName} immediately eats it, becoming [gold]Stunned[/gold] and gaining [blue]{Amount}[/blue] [gold]Strength[/gold].",
   "SPIRETWIST-REMIX_RAVENOUS_POWER.title": "Ravenous",
 
-  "SPIRETWIST-BLOCK_MELTER_POWER.description": "Whenever this creature deals blocked attack damage to you, you lose [blue]1[/blue] [gold]Dexterity[/gold].",
-  "SPIRETWIST-BLOCK_MELTER_POWER.smartDescription": "Whenever [gold]{OwnerName}[/gold] deals blocked attack damage to you, you lose [blue]{Amount}[/blue] [gold]Dexterity[/gold].",
+  "SPIRETWIST-BLOCK_MELTER_POWER.description": "Whenever this creature's attack is fully blocked, you lose [blue]1[/blue] [gold]Dexterity[/gold].",
+  "SPIRETWIST-BLOCK_MELTER_POWER.smartDescription": "Whenever [gold]{OwnerName}[/gold] attack is fully blocked, you lose [blue]{Amount}[/blue] [gold]Dexterity[/gold].",
   "SPIRETWIST-BLOCK_MELTER_POWER.title": "Dissolvant",
 
   "SPIRETWIST-UNSCREW_POWER.description": "If this creature's attack breaks a player's block, that player gains [blue]1[/blue] [gold]Frail[/gold].",
   "SPIRETWIST-UNSCREW_POWER.smartDescription": "If [gold]{OwnerName}'s[/gold] attack breaks your block, you gain [blue]{Amount}[/blue] [gold]Frail[/gold].",
   "SPIRETWIST-UNSCREW_POWER.title": "Armour Crush",
 
-  "SPIRETWIST-ARMOUR_VULNERABLE_POWER.description": "This creature's attack deals [blue]50%[/blue] more damage when fully blocked.",
-  "SPIRETWIST-ARMOUR_VULNERABLE_POWER.smartDescription": "[gold]{OwnerName}'s[/gold] attack deals [blue]{Amount}%[/blue] more damage when fully blocked.",
+  "SPIRETWIST-ARMOUR_VULNERABLE_POWER.description": "When this creature's attack is fully blocked, lose [blue]1[/blue] HP",
+  "SPIRETWIST-ARMOUR_VULNERABLE_POWER.smartDescription": "When [gold]{OwnerName}'s[/gold] attack is fully blocked, lose [blue]{Amount}[/blue] HP.",
   "SPIRETWIST-ARMOUR_VULNERABLE_POWER.title": "Piercing",
 
   "SPIRETWIST-HIT_HARD_POWER.description": "If this creature's attack breaks a player's block, that player gains [blue]1[/blue] [gold]Weak[/gold] and [blue]1[/blue] [gold]Vulnerable[/gold]",

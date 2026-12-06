@@ -57,7 +57,7 @@ namespace spiretwist.spiretwistCode.NewPowers
 
                 if (item.Any((DamageResult r) => r.BlockedDamage > 0))
                 {
-                    foreach(DamageResult hit in item.Where((DamageResult r) => r.BlockedDamage > 0))
+                    foreach(DamageResult hit in item.Where((DamageResult r) => r.BlockedDamage > 0 && r.WasFullyBlocked))
                     {
                         await PowerCmd.Apply<DexterityPower>(choiceContext, hit.Receiver, -1, base.Owner, null);
                         num++;

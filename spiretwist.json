@@ -3,7 +3,7 @@
   "name": "Remix",
   "author": "cavespider3",
   "description": "Adds a new modifier that changes enemies to have new or different buffs",
-  "version": "v0.2.03",
+  "version": "v0.2.4",
   "min_game_version": "0.107.0",
   "has_pck": true,
   "has_dll": true,

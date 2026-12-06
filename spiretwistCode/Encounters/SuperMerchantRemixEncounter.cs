@@ -7,6 +7,7 @@ using BaseLib.Patches.Content;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Encounters;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Acts;
 using MegaCrit.Sts2.Core.Models.Encounters;
 using MegaCrit.Sts2.Core.Models.Monsters;
 using MegaCrit.Sts2.Core.Nodes;
@@ -20,12 +21,12 @@ namespace spiretwist.spiretwistCode.Encounters;
 public class SuperMerchantRemixEncounter : CustomEncounterModel
 {
     public override bool IsValidForAct(ActModel act) {
-        return true;
+        return act is Glory;
     }
 
     public const string _merchantSlot = "merchant";
 
-    public SuperMerchantRemixEncounter() : base(RoomType.Boss)
+    public SuperMerchantRemixEncounter() : base(RoomType.Unassigned,true)
     {
     }
 
