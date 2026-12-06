@@ -20,7 +20,7 @@ namespace spiretwist.spiretwistCode.Encounters;
 public class SuperMerchantRemixEncounter : CustomEncounterModel
 {
     public override bool IsValidForAct(ActModel act) {
-        return false;
+        return act.ActNumber() == 4;
     }
 
     public const string _merchantSlot = "merchant";
@@ -34,7 +34,7 @@ public class SuperMerchantRemixEncounter : CustomEncounterModel
     public override string? CustomRunHistoryIconPath =>"res://spiretwist/images/powers/spiretwist-stonks_power.png";
     public override string? CustomRunHistoryIconOutlinePath =>"res://spiretwist/images/powers/spiretwist-stonks_power.png";
 
-    public override RoomType RoomType => base.RoomType;
+    public override RoomType RoomType => RoomType.Boss;
 
     public override bool HasScene => true;
 
