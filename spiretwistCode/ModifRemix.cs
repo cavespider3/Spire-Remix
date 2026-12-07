@@ -39,15 +39,9 @@ namespace spiretwist.spiretwistCode
             if (MainFile.RemixActiveInRun)
             {
                 if (creature.IsMonster && creature.Monster is EyeWithTeeth || creature.Monster is Parafright)
-                    foreach (Creature enemy in creature.Monster.CombatState.Enemies.Where(x => x.Monster is EyeWithTeeth || x.Monster is Parafright))
-                    {
-                        await PowerCmd.Apply<NemesisPower>(new ThrowingPlayerChoiceContext(), enemy, 1m, enemy, null);
-                    }
-                if (creature.IsMonster && creature.Monster is Wriggler)
-                    foreach (Creature enemy in creature.Monster.CombatState.Enemies.Where(x => x.Monster is Wriggler))
-                    {
-                        await PowerCmd.Apply<RemixRavenousPower>(new ThrowingPlayerChoiceContext(), enemy, 2m, enemy, null);
-                    }
+                        await PowerCmd.Apply<NemesisPower>(new ThrowingPlayerChoiceContext(), creature, 1m, creature, null);
+                if (creature.IsMonster && creature.Monster is Wriggler )             
+                        await PowerCmd.Apply<RemixRavenousPower>(new ThrowingPlayerChoiceContext(), creature, 2m, creature, null);
             }
         }
         public override async Task BeforeCombatStart()
@@ -204,10 +198,19 @@ namespace spiretwist.spiretwistCode
                 if (combatState.Enemies.Any(x => x.Monster is TerrorEel))
                     foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is TerrorEel))
                     {
-                        await PowerCmd.Apply<CrueltyPower>(new ThrowingPlayerChoiceContext(), enemy, 10m, enemy, null);
+                        await PowerCmd.Apply<CrueltyPower>(new ThrowingPlayerChoiceContext(), enemy, 15m, enemy, null);
                     }
 
-                if (combatState.Enemies.Any(x => x.Monster is WaterfallGiant))
+            if (combatState.Enemies.Any(x => x.Monster is WaterfallGiant))
+            {
+                foreach (Player enemy in combatState.Players)
+                {
+                    await PowerCmd.Apply<WetPower>(new ThrowingPlayerChoiceContext(), enemy.Creature, 10m, enemy.Creature, null);
+                    await PowerCmd.Apply<CrackedEarthPower>(new ThrowingPlayerChoiceContext(), enemy.Creature, 1m, enemy.Creature, null);
+                }
+            }
+
+            if (combatState.Enemies.Any(x => x.Monster is SoulFysh))
                     foreach (Player enemy in combatState.Players)
                     {
                         await PowerCmd.Apply<WetPower>(new ThrowingPlayerChoiceContext(), enemy.Creature, 6m, enemy.Creature, null);
@@ -235,7 +238,7 @@ namespace spiretwist.spiretwistCode
                 }
 
             if (combatState.Enemies.Any(x => x.Monster is SlumberingBeetle))
-                foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is BowlbugRock))
+                foreach (Creature enemy in combatState.Enemies.Where(x => x.Monster is SlumberingBeetle))
                 {
                     await PowerCmd.Apply<UnscrewPower>(new ThrowingPlayerChoiceContext(), enemy, 2m, enemy, null);
                 }
